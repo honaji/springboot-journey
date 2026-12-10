@@ -1,0 +1,3 @@
+public enum LeadStatus {
+    LEAD,KYC_PENDING,KYC_VERIFIED,OPENED,REJECTED
+}
