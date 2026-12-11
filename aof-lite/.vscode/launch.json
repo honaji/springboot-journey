@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-AofLiteApplication<com.aditya-aof-lite>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.aditya.aof_lite.AofLiteApplication",
+            "projectName": "com.aditya-aof-lite",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

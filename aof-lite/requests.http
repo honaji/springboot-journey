@@ -1,0 +1,23 @@
+### List all
+GET http://localhost:8080/api/leads
+
+### Filter
+GET http://localhost:8080/api/leads?status=LEAD&city=pune
+
+### Get one
+GET http://localhost:8080/api/leads/1
+
+### Not found
+GET http://localhost:8080/api/leads/99
+
+### Create
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{"name": "Neha Joshi", "mobile": "9012345678", "pan": "abcpj1234k", "city": "Nagpur"}
+
+### Bad mobile -> 400
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{"name": "Test", "mobile": "12345", "city": "Pune"}
