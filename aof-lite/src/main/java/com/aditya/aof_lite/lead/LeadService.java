@@ -34,10 +34,12 @@ public class LeadService {
         return Optional.ofNullable(leads.get(id));
     }
 
-    public Lead create(CreateLeadRequest req) {
-        // The Lead constructor validates name and mobile and throws IllegalArgumentException.
-        Lead lead = new Lead(nextId.getAndIncrement(), req.name(), req.mobile(), req.pan(),
-                req.city(), LeadStatus.LEAD, LocalDate.now());
+    public Lead create(CreateLeadRequest req) 
+    {
+        Lead draft = new Lead(0, req.name(), req.mobile(), req.pan(), req.city(),
+                            LeadStatus.LEAD, LocalDate.now());   // throws if invalid
+        Lead lead = new Lead(nextId.getAndIncrement(), draft.name(), draft.mobile(),
+                            draft.pan(), draft.city(), draft.status(), draft.createdOn());
         leads.put(lead.id(), lead);
         return lead;
     }
