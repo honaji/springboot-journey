@@ -21,3 +21,24 @@ POST http://localhost:8080/api/leads
 Content-Type: application/json
 
 {"name": "Test", "mobile": "12345", "city": "Pune"}
+
+### Day 4: bad mobile + bad PAN -> 400 with both errors
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{"name": "Test", "mobile": "12345", "pan": "ABC123", "city": "Pune"}
+
+### Day 4: everything missing -> 400 (name, mobile, pan)
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{}
+
+### Day 4: broken JSON -> 400 Malformed request
+POST http://localhost:8080/api/leads
+Content-Type: application/json
+
+{"name": "Test",
+
+### Day 4: unknown lead -> 404 ProblemDetail
+GET http://localhost:8080/api/leads/99
