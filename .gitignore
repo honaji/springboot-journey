@@ -3,3 +3,8 @@ out/
 target/
 .vscode/
 .env
+.DS_Store
+out/
+target/
+.vscode/
+.env
