@@ -12,6 +12,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.aditya.aof_lite.lead.LeadClosedException;
 import com.aditya.aof_lite.lead.LeadNotFoundException;
 
 // One place that turns exceptions into clean JSON (RFC 9457 "problem details").
@@ -57,6 +58,13 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleIllegalArgument(IllegalArgumentException ex) {
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
         pd.setTitle("Invalid request");
+        return pd;
+    }
+
+    @ExceptionHandler(LeadClosedException.class)
+    public ProblemDetail handleClosed(LeadClosedException ex) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        pd.setTitle("Lead is closed");
         return pd;
     }
 }
