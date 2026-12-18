@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 
 @Service
 public class LeadService {
@@ -82,7 +81,7 @@ public class LeadService {
 
     public void delete(long id) {
         if (leads.remove(id) == null) {     
-            log.warn("lead not found");             // remove() returns the old value, or null
+            log.warn("Lead {} not found for delete", id);            // remove() returns the old value, or null
             throw new LeadNotFoundException(id);         // -> 404
         }
     }
